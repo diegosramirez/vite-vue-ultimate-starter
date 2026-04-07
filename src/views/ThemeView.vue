@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
 import { type DaisyThemes, useThemeManager, daisyThemes } from '@/plugins/themeManager'
-import { ref, computed } from 'vue';
+import { ref, computed, watch } from 'vue';
 const $theme = useThemeManager()
 const changeTheme = (e: any) => $theme.set(e.target.value as DaisyThemes)
 const selected = computed(() => $theme.get())
@@ -12,11 +12,15 @@ const isDarkMode = computed(() => {
     let { dark, light } = $theme.getDefaults()
     if ($theme.get() === dark) return 0
     else if ($theme.get() === light) return 1
-    else {
-        if (darkToggle.value) darkToggle.value.indeterminate = true
-    }
     return 2
 })
+
+// Handle indeterminate state as a watcher side effect
+watch(isDarkMode, (newValue) => {
+    if (newValue === 2 && darkToggle.value) {
+        darkToggle.value.indeterminate = true
+    }
+}, { immediate: true })
 </script>
 
 <template>

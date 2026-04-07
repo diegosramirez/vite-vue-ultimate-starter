@@ -11,5 +11,13 @@ module.exports = {
   ],
   parserOptions: {
     ecmaVersion: 'latest'
-  }
+  },
+  overrides: [
+    {
+      files: ['*.cjs', 'postcss.config.js', 'src/scripts/**/*.js'],
+      env: {
+        node: true
+      }
+    }
+  ]
 }
