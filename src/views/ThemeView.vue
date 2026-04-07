@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
 import { type DaisyThemes, useThemeManager, daisyThemes } from '@/plugins/themeManager'
-import { ref, computed } from 'vue';
+import { ref, computed } from 'vue'
+import UiBadge from '@/components/UiBadge.vue'
 const $theme = useThemeManager()
 const changeTheme = (e: any) => $theme.set(e.target.value as DaisyThemes)
 const selected = computed(() => $theme.get())
@@ -17,6 +18,9 @@ const isDarkMode = computed(() => {
     }
     return 2
 })
+
+// Reactive count for testing Badge component
+const reactiveCount = ref(0)
 </script>
 
 <template>
@@ -61,6 +65,85 @@ const isDarkMode = computed(() => {
                 class="badge badge-accent">Accent</span> <span class="badge badge-info">Info</span> <span
                 class="badge badge-success">Success</span> <span class="badge badge-warning">Warning</span> <span
                 class="badge badge-error">Error</span></div>
+
+        <!-- Custom UiBadge Component Showcase -->
+        <div class="flex flex-col gap-4 p-4 border border-base-300 rounded-lg bg-base-100">
+            <h3 class="text-lg font-semibold">Custom UiBadge Component</h3>
+
+            <!-- Basic Variants -->
+            <div class="flex flex-wrap gap-4">
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-sm font-medium">Default Variant</span>
+                    <UiBadge text="Default" data-testid="badge-default-variant" />
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-sm font-medium">Primary Variant</span>
+                    <UiBadge text="Primary" variant="primary" data-testid="badge-primary-variant" />
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-sm font-medium">Danger Variant</span>
+                    <UiBadge text="Danger" variant="danger" data-testid="badge-danger-variant" />
+                </div>
+            </div>
+
+            <!-- Count Display Logic -->
+            <div class="flex flex-wrap gap-4">
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-sm font-medium">Zero Count</span>
+                    <UiBadge :count="0" data-testid="badge-zero-count" />
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-sm font-medium">Normal Count</span>
+                    <UiBadge :count="42" variant="primary" data-testid="badge-normal-count" />
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-sm font-medium">Max Count</span>
+                    <UiBadge :count="99" variant="danger" data-testid="badge-max-count" />
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-sm font-medium">Over Max (default 99)</span>
+                    <UiBadge :count="150" data-testid="badge-over-max-default" />
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-sm font-medium">Over Custom Max</span>
+                    <UiBadge :count="25" :max="20" variant="primary" data-testid="badge-over-custom-max" />
+                </div>
+            </div>
+
+            <!-- Edge Cases -->
+            <div class="flex flex-wrap gap-4">
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-sm font-medium">Negative Count</span>
+                    <UiBadge :count="-5" variant="danger" data-testid="badge-negative-count" />
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-sm font-medium">Decimal Count</span>
+                    <UiBadge :count="5.7" data-testid="badge-decimal-count" />
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-sm font-medium">Count Precedence</span>
+                    <UiBadge :count="10" text="This should be hidden" data-testid="badge-count-precedence" />
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-sm font-medium">Text Only</span>
+                    <UiBadge text="Text Only" variant="primary" data-testid="badge-text-only" />
+                </div>
+            </div>
+
+            <!-- Reactive Updates Test -->
+            <div class="flex flex-col gap-2">
+                <span class="text-sm font-medium">Reactive Update Test</span>
+                <div class="flex gap-2 items-center">
+                    <UiBadge :count="reactiveCount" variant="primary" data-testid="badge-reactive" />
+                    <button @click="reactiveCount++" class="btn btn-sm btn-primary" data-testid="btn-increment">
+                        Increment Count
+                    </button>
+                    <button @click="reactiveCount = 0" class="btn btn-sm btn-secondary" data-testid="btn-reset">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </div>
         <div class="flex flex-col gap-3">
             <div class="flex flex-col gap-3 md:flex-row">
                 <div class="md:w-1/2">
