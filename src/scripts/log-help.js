@@ -1,3 +1,4 @@
+/* eslint-env node */
 const fs = require('fs')
 const scripts = Object.keys(JSON.parse(fs.readFileSync('./package.json')).scripts || {})
 const scriptList = {
